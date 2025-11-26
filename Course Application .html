@@ -1,0 +1,134 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Afriglobal Health Course Application Form</title>  <style>
+    :root {
+      --primary: #0a1a4a;
+      --accent: #e8f4ff;
+      --white: #ffffff;
+      --radius: 14px;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: var(--accent);
+      margin: 0;
+      padding: 40px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      color: var(--primary);
+    }
+
+    .container {
+      background: var(--white);
+      width: 100%;
+      max-width: 600px;
+      padding: 35px;
+      border-radius: var(--radius);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 26px;
+    }
+
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 16px;
+      margin-bottom: 6px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      border-radius: var(--radius);
+      border: 1px solid #cdd6e3;
+      font-size: 15px;
+    }
+
+    textarea {
+      height: 140px;
+      resize: none;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 22px;
+      padding: 15px;
+      background: var(--primary);
+      color: var(--white);
+      font-size: 17px;
+      font-weight: bold;
+      border: none;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+  </style></head>
+<body>
+  <div class="container">
+    <h2>Course Application Form</h2><form id="courseForm">
+
+  <label>First Name</label>
+  <input type="text" id="firstName" required />
+
+  <label>Surname</label>
+  <input type="text" id="surname" required />
+
+  <label>Official Email</label>
+  <input type="email" id="email" required />
+
+  <label>Phone Number</label>
+  <input type="tel" id="phone" required />
+
+  <label>Select Course</label>
+  <select id="course" required>
+    <option value="POSTGRADUATE DIPLOMA IN HEALTHCARE MANAGEMENT AND LEADERSHIP">POSTGRADUATE DIPLOMA IN HEALTHCARE MANAGEMENT AND LEADERSHIP</option>
+    <option value="CERTIFICATE IN GLOBAL HEALTH SYSTEMS AND POLICY">CERTIFICATE IN GLOBAL HEALTH SYSTEMS AND POLICY</option>
+    <option value="HEALTHCARE QUALITY AND PATIENT SAFETY MANAGEMENT">HEALTHCARE QUALITY AND PATIENT SAFETY MANAGEMENT</option>
+    <option value="DIGITAL HEALTH AND HEALTH INFORMATICS">DIGITAL HEALTH AND HEALTH INFORMATICS</option>
+    <option value="HEALTH PROJECT MANAGEMENT AND M&E">HEALTH PROJECT MANAGEMENT AND M&E</option>
+    <option value="HOME SUPPORT WORKER (HSW) TRAINING PROGRAM">HOME SUPPORT WORKER (HSW) TRAINING PROGRAM</option>
+    <option value="PERSONAL SUPPORT WORKER (PSW) CERTIFICATION">PERSONAL SUPPORT WORKER (PSW) CERTIFICATION</option>
+    <option value="HEALTHCARE ENTREPRENEURSHIP AND INNOVATION">HEALTHCARE ENTREPRENEURSHIP AND INNOVATION</option>
+  </select>
+
+  <label>Why Are You Applying?</label>
+  <textarea id="reason" required></textarea>
+
+  <button type="submit">Apply</button>
+</form>
+
+  </div>  <script>
+    const form = document.getElementById('courseForm');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const firstName = document.getElementById('firstName').value;
+      const surname = document.getElementById('surname').value;
+      const email = document.getElementById('email').value;
+      const phone = document.getElementById('phone').value;
+      const course = document.getElementById('course').value;
+      const reason = document.getElementById('reason').value;
+
+      const fullName = `${firstName} ${surname}`;
+      const subject = `Course Application: ${course}`;
+
+      const body = `Dear AFRIGLOBAL HEALTH LIMITED,%0D%0A%0D%0AI wish to apply for the following course:%0D%0A${course}%0D%0A%0D%0AReason for Applying:%0D%0A${reason}%0D%0A%0D%0AContact Details:%0D%0AEmail: ${email}%0D%0APhone: ${phone}%0D%0A%0D%0ASincerely,%0D%0A${fullName}`;
+
+      const mailtoLink = `mailto:info@afriglobalhealth.com?subject=${encodeURIComponent(subject)}&body=${body}`;
+      window.location.href = mailtoLink;
+    });
+  </script></body>
+</html>

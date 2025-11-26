@@ -1,0 +1,138 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Afriglobal Health Contact Form</title>
+  <style>
+    :root {
+      --primary: #0a1a4a; /* Dark Blue */
+      --accent: #e8f4ff; /* Light Azure */
+      --white: #ffffff;
+      --radius: 14px;
+    }body {
+  font-family: Arial, sans-serif;
+  background: var(--accent);
+  margin: 0;
+  padding: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  color: var(--primary);
+}
+
+.container {
+  background: var(--white);
+  width: 100%;
+  max-width: 520px;
+  padding: 30px 35px;
+  border-radius: var(--radius);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: var(--primary);
+  font-size: 26px;
+  letter-spacing: 0.5px;
+}
+
+label {
+  font-weight: bold;
+  display: block;
+  margin-bottom: 6px;
+  margin-top: 14px;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 12px;
+  border-radius: var(--radius);
+  border: 1px solid #cdd6e3;
+  box-sizing: border-box;
+  font-size: 15px;
+}
+
+textarea {
+  height: 130px;
+  resize: none;
+}
+
+button {
+  width: 100%;
+  margin-top: 22px;
+  padding: 14px;
+  background: var(--primary);
+  color: var(--white);
+  font-size: 17px;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-weight: bold;
+  letter-spacing: 0.4px;
+  transition: 0.2s;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Contact Afriglobal Health</h2><form id="contactForm">
+  <label>First Name</label>
+  <input type="text" id="firstName" required />
+
+  <label>Surname</label>
+  <input type="text" id="surname" required />
+
+  <label>Official Email</label>
+  <input type="email" id="email" required />
+
+  <label>Phone Number</label>
+  <input type="tel" id="phone" required />
+
+  <label>Enquiry Type</label>
+  <select id="enquiry" required>
+    <option value="Pharmaceuticals">Pharmaceuticals</option>
+    <option value="Hospital">Hospital</option>
+    <option value="Services">Services</option>
+    <option value="Lab and Diagnostics">Lab and Diagnostics</option>
+    <option value="Courses">Courses</option>
+    <option value="Careers">Careers</option>
+    <option value="Miscellaneous">Miscellaneous</option>
+  </select>
+
+  <label>Message</label>
+  <textarea id="message" required></textarea>
+
+  <button type="submit">Send</button>
+</form>
+
+  </div>  <script>
+    const form = document.getElementById('contactForm');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const firstName = document.getElementById('firstName').value;
+      const surname = document.getElementById('surname').value;
+      const email = document.getElementById('email').value;
+      const phone = document.getElementById('phone').value;
+      const enquiry = document.getElementById('enquiry').value;
+      const message = document.getElementById('message').value;
+
+      const fullName = `${firstName} ${surname}`;
+      const subject = `${enquiry} Enquiry from ${firstName}`;
+
+      const body = `Dear AFRIGLOBAL HEALTH LIMITED,%0D%0A%0D%0A${message}%0D%0A%0D%0AContact Details:%0D%0AEmail: ${email}%0D%0APhone: ${phone}%0D%0A%0D%0ASincerely,%0D%0A${fullName}`;
+
+      const mailtoLink = `mailto:info@afriglobalhealth.com?subject=${encodeURIComponent(subject)}&body=${body}`;
+
+      window.location.href = mailtoLink;
+    });
+  </script></body>
+</html>
